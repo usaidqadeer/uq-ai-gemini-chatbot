@@ -77,7 +77,13 @@ MAX_MEMORY_MESSAGES = 20
 MAX_HISTORY_MESSAGES = 100
 
 BASE_DIRECTORY = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIRECTORY / "chat_history.db"
+# Vercel serverless functions can only write temporary files inside /tmp.
+# Local development continues to use chat_history.db in the project folder.
+DATABASE_PATH = (
+    Path("/tmp/chat_history.db")
+    if os.getenv("VERCEL")
+    else BASE_DIRECTORY / "chat_history.db"
+)
 FIREBASE_KEY_PATH = BASE_DIRECTORY / "firebase-service-account.json"
 FIREBASE_SERVICE_ACCOUNT_JSON = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON", "")
 
