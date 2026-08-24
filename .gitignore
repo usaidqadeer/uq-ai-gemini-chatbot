@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+firebase-service-account.json
+*service-account*.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+
+# Frontend
+node_modules/
+dist/
+
+# Generated and local files
+faiss_database/
+*.faiss
+*.pkl
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db
