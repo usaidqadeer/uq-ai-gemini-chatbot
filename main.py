@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -40,6 +40,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "https://uq-ai-chatbot.web.app",
         "https://uq-ai-chatbot.firebaseapp.com",
+        "https://uq-ai-gemini-chatbot.netlify.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -147,7 +148,7 @@ Rules:
    language par priority do.
 3. Agar user language explicitly na maange to current user message ki language
    mein jawab do.
-4. Agar user Urdu maange to Urdu رسم الخط استعمال کرو، Roman Urdu نہیں۔
+4. Agar user Urdu maange to Urdu Ø±Ø³Ù… Ø§Ù„Ø®Ø· Ø§Ø³ØªØ¹Ù…Ø§Ù„ Ú©Ø±ÙˆØŒ Roman Urdu Ù†ÛÛŒÚºÛ”
 5. Roman Urdu maange to simple Roman Urdu mein jawab do.
 6. Hindi ya Devanagari script use na karo.
 7. Programming code proper Markdown code blocks mein do.
@@ -195,8 +196,8 @@ def language_instruction(message: str) -> str:
         )
     ):
         return (
-            "ABSOLUTE LANGUAGE RULE: جواب صرف صاف اردو رسم الخط میں دیں۔ "
-            "Roman Urdu، Hindi یا کسی دوسری زبان کا رسم الخط استعمال نہ کریں۔"
+            "ABSOLUTE LANGUAGE RULE: Ø¬ÙˆØ§Ø¨ ØµØ±Ù ØµØ§Ù Ø§Ø±Ø¯Ùˆ Ø±Ø³Ù… Ø§Ù„Ø®Ø· Ù…ÛŒÚº Ø¯ÛŒÚºÛ” "
+            "Roman UrduØŒ Hindi ÛŒØ§ Ú©Ø³ÛŒ Ø¯ÙˆØ³Ø±ÛŒ Ø²Ø¨Ø§Ù† Ú©Ø§ Ø±Ø³Ù… Ø§Ù„Ø®Ø· Ø§Ø³ØªØ¹Ù…Ø§Ù„ Ù†Û Ú©Ø±ÛŒÚºÛ”"
         )
 
     if any(
@@ -300,7 +301,7 @@ def initialize_database():
             """
         )
 
-        # پرانے database میں model_name column شامل کریں
+        # Ù¾Ø±Ø§Ù†Û’ database Ù…ÛŒÚº model_name column Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº
         columns = connection.execute(
             """
             PRAGMA table_info(conversations)
@@ -341,7 +342,7 @@ def initialize_database():
             """
         )
 
-        # پرانی messages کو conversation list میں شامل کریں
+        # Ù¾Ø±Ø§Ù†ÛŒ messages Ú©Ùˆ conversation list Ù…ÛŒÚº Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº
         old_sessions = connection.execute(
             """
             SELECT
